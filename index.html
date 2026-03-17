@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MMV Travels - Explore World</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    font-family: 'Segoe UI', sans-serif;
+}
+body{
+    background:#f5f7fa;
+}
+
+/* NAVBAR */
+header{
+    background:linear-gradient(45deg,#0a3d62,#3c6382);
+    color:white;
+    padding:15px 40px;
+    display:flex;
+    justify-content:space-between;
+}
+nav a{
+    color:white;
+    margin:0 10px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+/* HERO */
+.hero{
+    height:90vh;
+    background:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e');
+    background-size:cover;
+    color:white;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+.hero h1{
+    font-size:50px;
+}
+.btn{
+    margin-top:20px;
+    padding:12px 25px;
+    background:#ff9f43;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+/* PACKAGES */
+.packages{
+    padding:40px;
+}
+.cards{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+.card{
+    background:white;
+    width:300px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+.card img{
+    width:100%;
+    border-radius:10px 10px 0 0;
+}
+.card-body{
+    padding:15px;
+}
+.card button{
+    width:100%;
+    padding:10px;
+    background:#0a3d62;
+    color:white;
+    border:none;
+}
+
+/* FORM */
+.form-section{
+    padding:40px;
+}
+form input, select{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+}
+form button{
+    padding:12px;
+    background:green;
+    color:white;
+    border:none;
+}
+
+/* RECEIPT */
+.receipt{
+    background:white;
+    padding:20px;
+    margin-top:20px;
+    border-radius:10px;
+}
+
+/* FOOTER */
+footer{
+    background:#0a3d62;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>MMV Travels</h2>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#packages">Packages</a>
+        <a href="#booking">Booking</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <h1>Explore The World 🌍</h1>
+    <p>Best packages for family & couples</p>
+    <button class="btn" onclick="scrollToPackages()">View Packages</button>
+</section>
+
+<!-- PACKAGES -->
+<section class="packages" id="packages">
+    <h2>Popular Packages</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1593693411515-c20261bcad6e">
+            <div class="card-body">
+                <h3>Ooty Family Trip</h3>
+                <p>₹5000 / person</p>
+                <button onclick="selectPackage('Ooty',5000)">Book Now</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e">
+            <div class="card-body">
+                <h3>Goa Couple Special ❤️</h3>
+                <p>₹8000 / person</p>
+                <button onclick="selectPackage('Goa',8000)">Book Now</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1589308078059-be1415eab4c3">
+            <div class="card-body">
+                <h3>Manali Honeymoon</h3>
+                <p>₹12000 / person</p>
+                <button onclick="selectPackage('Manali',12000)">Book Now</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- BOOKING -->
+<section class="form-section" id="booking">
+    <h2>Book Your Trip</h2>
+
+    <form onsubmit="generateReceipt(event)">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="text" id="place" placeholder="Destination" required>
+        <input type="number" id="members" placeholder="Members" required>
+        <input type="number" id="price" placeholder="Price per person" required>
+        <button type="submit">Confirm Booking</button>
+    </form>
+
+    <div id="receipt" class="receipt"></div>
+</section>
+
+<footer>
+    <p>© 2026 MMV Travels | Designed like Pro Travel Company</p>
+</footer>
+
+<script>
+function scrollToPackages(){
+    document.getElementById("packages").scrollIntoView();
+}
+
+function selectPackage(place, price){
+    document.getElementById("place").value = place;
+    document.getElementById("price").value = price;
+    document.getElementById("booking").scrollIntoView();
+}
+
+function generateReceipt(e){
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let place = document.getElementById("place").value;
+    let members = document.getElementById("members").value;
+    let price = document.getElementById("price").value;
+
+    let total = members * price;
+
+    document.getElementById("receipt").innerHTML = `
+        <h3>🎟 Booking Confirmed</h3>
+        <p><b>Name:</b> ${name}</p>
+        <p><b>Destination:</b> ${place}</p>
+        <p><b>Members:</b> ${members}</p>
+        <p><b>Total Price:</b> ₹${total}</p>
+    `;
+}
+</script>
+
+</body>
+</html>
